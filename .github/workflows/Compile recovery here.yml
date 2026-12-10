@@ -88,9 +88,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          [[ "$DEVICE_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || {
+          if [[ ! "$DEVICE_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]; then
             echo "Invalid DEVICE_NAME: $DEVICE_NAME" >&2
             exit 1
-          }
+          fi
 
-          git check-ref-format --branch "$DEVICE_TREE_BRANCH" >/dev/null || {
+          if ! git check-ref-format --branch "$DEVICE_TREE_BRANCH" >/dev/null; then
